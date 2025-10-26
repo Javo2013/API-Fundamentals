@@ -8,7 +8,7 @@ def get_random_activity():
     try:
         response = requests.get("https://bored-api.appbrewery.com/random")
 
-        # Check for HTTP errors
+        
         if response.status_code != 200:
             print("Error: Unable to fetch activity. Please try again later.")
             return

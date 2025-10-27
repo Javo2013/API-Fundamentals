@@ -1,0 +1,48 @@
+import requests
+import random
+
+def get_activity_by_participants():
+    """
+    Get activity suggestions based on number of participants
+    
+    API: https://bored-api.appbrewery.com/filter?participants={number}
+    """
+    try:
+        num = input("How many participants? ").strip()
+
+        if not num.isdigit() or int(num) <= 0:
+            print("Please enter a valid positive number.")
+            return
+
+        num = int(num)
+
+        url = f"https://bored-api.appbrewery.com/filter?participants={num}"
+        response = requests.get(url)
+
+        if response.status_code != 200:
+            print("Error: Unable to fetch activities. Please try again later.")
+            return
+
+ 
+        data = response.json()
+
+        if not data:
+            print(f"No activities found for {num} participants.")
+            return
+
+        activity = random.choice(data)
+        activity_name = activity["activity"]
+        activity_type = activity["type"]
+
+       
+        print(f"\nHere's something you can do with {num} participant(s):")
+        print(f"Activity: {activity_name}")
+        print(f"Type: {activity_type}\n")
+
+    except requests.exceptions.RequestException as e:
+        print("Network error:", e)
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+
+
+get_activity_by_participants()
